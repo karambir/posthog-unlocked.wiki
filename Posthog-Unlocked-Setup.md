@@ -164,7 +164,7 @@ Once docker compose is up and running, verify it did run postgres and clickhouse
 docker compose run --rm web /code/bin/migrate
 ```
 
-## Setup
+## User Setup
 
 Posthog unlocked has hard disabled signup, so you can't signup from web ui. Instead we have a small django management script to create a user. Checkout https://github.com/karambir/posthog-unlocked/blob/master/posthog/management/commands/create_staff_user.py
 
