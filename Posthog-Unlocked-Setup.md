@@ -1,5 +1,7 @@
 ## Installation
 
+Knowledge of docker and docker compose is required.
+
 Primarily docker compose is supported to run Posthog Installation. Use Posthog Official installation [docs](https://posthog.com/docs/self-host) and change the docker image of posthog for web, worker and async migration to: `ghcr.io/karambir/posthog-unlocked:latest`.
 
 Use the [docker-compose.hobby.yml](https://github.com/karambir/posthog-unlocked/blob/master/docker-compose.hobby.yml) file. Here is an example file for use:
@@ -108,6 +110,8 @@ volumes:
 version: '3'
 ```
 
+Above compose file needs `posthog-unlocked` repository to be cloned beside it. It references clickhouse configurations from it.
+
 Some helpful environment vars to be set in `.env` file for docker compose:
 
 ```
@@ -132,6 +136,14 @@ SELF_CAPTURE=True
 # if using above example compose file:
 POSTHOG_IMAGE_TAG="latest"
 SKIP_SERVICE_VERSION_REQUIREMENTS=1
+REDIS_URL="redis://redis:6379/"
+DATABASE_URL="postgres://posthog:posthog@db:5432/posthog"
+KAFKA_HOSTS="kafka:9092"
+KAFKA_URL="kafka://kafka"
+CLICKHOUSE_HOST="clickhouse"
+CLICKHOUSE_DATABASE="posthog"
+CLICKHOUSE_SECURE=False
+CLICKHOUSE_VERIFY=False
 ```
 
 Also add email related settings(in `.env`) for password reset and user invites to work:
